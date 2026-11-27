@@ -1,0 +1,41 @@
+﻿@model IEnumerable<EmployeeManagement.Model.Entity.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h2>Employee List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Employee</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.Name</td>
+                <td>@employee.Email</td>
+                <td>@employee.Phone</td>
+                <td>@employee.Salary</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@employee.id"
+                       class="btn btn-warning">Edit</a>
+
+                    <a asp-action="Delete" asp-route-id="@employee.id"
+                       class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
